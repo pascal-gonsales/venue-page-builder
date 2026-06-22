@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Northstar Demo Bistro - Private Events and Group Bookings - Demo City</title>
+<meta name="description" content="Private dining and group bookings at Northstar Demo Bistro in Demo City. Four event packages, rooms up to 80 guests (sample). Reserve your evening. Demo site.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Northstar Demo Bistro - Private Events and Group Bookings">
+<meta property="og:description" content="One room. One night. Up to 80 guests (sample). Seasonal kitchen, private dining, group packages. Demo page by WwithAI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://northstar-demo.example/">
+<meta property="og:image" content="https://picsum.photos/seed/northstar-og/1200/630">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Northstar Demo Bistro private dining room (demo placeholder image)">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Northstar Demo Bistro - Group Bookings">
+<meta name="twitter:description" content="Private dining in Demo City. Up to 80 guests (sample). Demo page by WwithAI.">
+<meta name="twitter:image" content="https://picsum.photos/seed/northstar-og/1200/630">
+
+<link rel="canonical" href="https://northstar-demo.example/">
+
+<!-- Preconnects for CDN + fonts -->
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://picsum.photos" crossorigin>
+
+<!-- Mark JS-enabled immediately so the hero tagline lines hide before GSAP animates them (avoids flash) -->
+<script>document.documentElement.classList.add('js');</script>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<!-- Critical CSS (renders the hero). Render-blocking by design. -->
+<link rel="stylesheet" href="styles.css">
+
+<!-- Below-fold vendor CSS: loaded async via print-media swap (no JS required) -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" media="print" onload="this.media='all'">
+<noscript>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</noscript>
+
+<!-- Optional theme override for sales/dev preview: ?theme=charcoal | navy | burgundy.
+     Loaded after styles.css so the theme :root vars win the cascade. Theme files are optional. -->
+<script>
+(function applyTheme() {
+  var THEMES = { charcoal: 'colorways/charcoal.css',
+                 navy: 'colorways/navy.css',
+                 burgundy: 'colorways/burgundy.css' };
+  var t = new URLSearchParams(location.search).get('theme');
+  if (t && THEMES[t]) {
+    document.write('<link rel="stylesheet" href="' + THEMES[t] + '">');
+  }
+})();
+</script>
+
+<!-- GSAP + ScrollTrigger (deferred: the static hero image renders first) -->
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+<!-- Schema.org JSON-LD - demo venue data only -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  "name": "Northstar Demo Bistro",
+  "url": "https://northstar-demo.example/",
+  "description": "Demo private-events and group-bookings landing page. Sample venue, sample data.",
+  "servesCuisine": "Seasonal bistro (sample)",
+  "telephone": "+1-555-0100",
+  "email": "events@northstar-demo.example",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "100 Demo Street",
+    "addressLocality": "Demo City",
+    "addressRegion": "DC",
+    "postalCode": "00000",
+    "addressCountry": "CA"
+  },
+  "image": "https://picsum.photos/seed/northstar-og/1200/630",
+  "acceptsReservations": "https://northstar-demo.example/#inquire",
+  "inLanguage": ["en-CA", "fr-CA"],
+  "publisher": {
+    "@type": "Organization",
+    "name": "WwithAI",
+    "url": "https://wwithai.example"
+  },
+  "isAccessibleForFree": true,
+  "creativeWorkStatus": "Demo"
+}
+</script>
+</head>
+
+<body data-lang="en">
+
+<!-- NOTE: All imagery uses public placeholder URLs (picsum.photos). No real photos are committed to this repo. -->
+
+<!-- ============================================================ -->
+<!-- LANGUAGE TOGGLE (one language rendered at a time) -->
+<!-- ============================================================ -->
+<div class="lang-toggle" role="group" aria-label="Language / Langue">
+  <button type="button" class="lang-btn lang-active" data-lang="en" aria-pressed="true">EN</button>
+  <button type="button" class="lang-btn" data-lang="fr" aria-pressed="false">FR</button>
+</div>
+
+<!-- ============================================================ -->
+<!-- STICKY QUICK FACTS BAR (shows after hero scroll) -->
+<!-- ============================================================ -->
+<div class="quick-bar" id="quickBar">
+  <div class="qb-inner">
+    <span class="qb-item"><strong>80</strong> <span data-i18n="qb.guests">guests max (sample)</span></span>
+    <span class="qb-dot" aria-hidden="true">.</span>
+    <span class="qb-item" data-i18n="qb.packages">Four event packages</span>
+    <span class="qb-dot" aria-hidden="true">.</span>
+    <span class="qb-item">Demo City</span>
+    <a href="#inquire" class="qb-cta" data-i18n="qb.cta">Check availability</a>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- 1. HERO -->
+<!-- ============================================================ -->
+<header class="hero" id="hero">
+  <picture class="hero-bg hero-bg-pic">
+    <!-- Demo placeholder image (picsum). Swap for a real hero in production. -->
+    <img src="https://picsum.photos/seed/northstar-hero/1600/900"
+         alt="Northstar Demo Bistro private dining room set for an event (demo placeholder image)"
+         width="1600" height="900"
+         loading="eager" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="hero-overlay"></div>
+  <main class="hero-content" id="main">
+    <div class="hero-logo">NORTHSTAR DEMO BISTRO</div>
+    <h1 class="hero-tagline" id="heroTagline">
+      <span class="char-line" data-i18n="hero.line1">The table set for many.</span>
+      <span class="char-line" data-i18n="hero.line2">The room held just for you.</span>
+      <span class="char-line" data-i18n="hero.line3">Your group.</span>
+    </h1>
+    <p class="hero-sub" data-i18n="hero.sub">Private dining . Group bookings . Seasonal kitchen<br>Demo City</p>
+    <a href="#inquire" class="hero-cta">
+      <span data-i18n="hero.cta">Check availability</span>
+      <span class="arrow" aria-hidden="true">-&gt;</span>
+    </a>
+    <div class="live-avail" aria-label="Sample availability this season">
+      <span class="live-avail-pulse" aria-hidden="true"></span>
+      <span class="live-avail-text">
+        <span class="live-avail-line" data-i18n="hero.avail"><strong>Several dates open</strong> this season (sample)</span>
+      </span>
+    </div>
+  </main>
+  <div class="hero-scroll-hint" aria-hidden="true">SCROLL</div>
+</header>
+
+<!-- ============================================================ -->
+<!-- 2. GALLERY (Swiper carousel + GLightbox lightbox) -->
+<!-- ============================================================ -->
+<section class="gallery" id="gallery" aria-labelledby="gallery-title">
+  <div class="section-title-row">
+    <h2 class="section-title" id="gallery-title" data-i18n="gallery.title">The Rooms</h2>
+    <span class="section-title-en" data-i18n="gallery.sub">Spaces and table</span>
+  </div>
+  <div class="swiper gallery-swiper">
+    <div class="swiper-wrapper">
+      <a href="https://picsum.photos/seed/northstar-room1/1600/900" class="swiper-slide glightbox" data-gallery="rooms">
+        <img src="https://picsum.photos/seed/northstar-room1/800/600" loading="lazy" decoding="async"
+             width="800" height="600" alt="The Main Room set for a seated dinner (demo placeholder image)">
+        <span class="slide-label" data-i18n="gallery.s1">The Main Room . up to 80 guests (sample)</span>
+      </a>
+      <a href="https://picsum.photos/seed/northstar-room2/1600/900" class="swiper-slide glightbox" data-gallery="rooms">
+        <img src="https://picsum.photos/seed/northstar-room2/800/600" loading="lazy" decoding="async"
+             width="800" height="600" alt="The Loft, an intimate private space (demo placeholder image)">
+        <span class="slide-label" data-i18n="gallery.s2">The Loft . 12 to 16 guests (sample)</span>
+      </a>
+      <a href="https://picsum.photos/seed/northstar-food1/1600/900" class="swiper-slide glightbox" data-gallery="rooms">
+        <img src="https://picsum.photos/seed/northstar-food1/800/600" loading="lazy" decoding="async"
+             width="800" height="600" alt="A shared plate from the seasonal menu (demo placeholder image)">
+        <span class="slide-label" data-i18n="gallery.s3">Shared plates</span>
+      </a>
+      <a href="https://picsum.photos/seed/northstar-food2/1600/900" class="swiper-slide glightbox" data-gallery="rooms">
+        <img src="https://picsum.photos/seed/northstar-food2/800/600" loading="lazy" decoding="async"
+             width="800" height="600" alt="A plated tasting course (demo placeholder image)">
+        <span class="slide-label" data-i18n="gallery.s4">Tasting course</span>
+      </a>
+      <a href="https://picsum.photos/seed/northstar-food3/1600/900" class="swiper-slide glightbox" data-gallery="rooms">
+        <img src="https://picsum.photos/seed/northstar-food3/800/600" loading="lazy" decoding="async"
+             width="800" height="600" alt="Group table service in progress (demo placeholder image)">
+        <span class="slide-label" data-i18n="gallery.s5">Group service</span>
+      </a>
+    </div>
+    <div class="swiper-button-next" aria-label="Next slide"></div>
+    <div class="swiper-button-prev" aria-label="Previous slide"></div>
+    <div class="swiper-pagination"></div>
+  </div>
+</section>
+
+<hr class="pattern-divider" aria-hidden="true">
+
+<!-- ============================================================ -->
+<!-- 3. PACKAGES (click card opens modal) -->
+<!-- ============================================================ -->
+<section class="packages" id="packages" aria-labelledby="packages-title">
+  <div class="section-title-row">
+    <h2 class="section-title" id="packages-title" data-i18n="pkg.title">Packages</h2>
+    <span class="section-title-en" data-i18n="pkg.sub">Event tiers</span>
+  </div>
+  <p class="section-sub" data-i18n="pkg.hint">Click a package to see the full detail. Prices vary by season (sample).</p>
+
+  <div class="pkg-grid">
+
+    <!-- Tier 1: Reception (entry, cocktail style) -->
+    <article class="pkg-card" data-pkg="reception" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="pkg-icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M14 8 L34 8 L29 20 L19 20 Z"/>
+          <line x1="24" y1="20" x2="24" y2="36"/>
+          <line x1="16" y1="36" x2="32" y2="36"/>
+        </svg>
+      </div>
+      <h3 class="pkg-name" data-i18n="pkg.reception.name">Reception</h3>
+      <div class="pkg-price" data-i18n="pkg.reception.price">Cocktail style</div>
+      <ul class="pkg-bullets">
+        <li data-i18n="pkg.reception.b1">Passed canapes, five bites per guest</li>
+        <li data-i18n="pkg.reception.b2">From 20 guests, up to 80 in reception (sample)</li>
+        <li data-i18n="pkg.reception.b3">Great for launches and mixers</li>
+      </ul>
+      <span class="pkg-more" data-i18n="pkg.more">Details -&gt;</span>
+    </article>
+
+    <!-- Tier 2: Seated Dinner -->
+    <article class="pkg-card" data-pkg="seated" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="pkg-icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="10" x2="12" y2="24"/>
+          <line x1="9" y1="10" x2="9" y2="16"/>
+          <line x1="15" y1="10" x2="15" y2="16"/>
+          <path d="M34 10 C30 12 30 22 34 24"/>
+          <line x1="34" y1="10" x2="34" y2="38"/>
+          <line x1="12" y1="24" x2="12" y2="38"/>
+        </svg>
+      </div>
+      <h3 class="pkg-name" data-i18n="pkg.seated.name">Seated Dinner</h3>
+      <div class="pkg-price" data-i18n="pkg.seated.price">Three courses</div>
+      <ul class="pkg-bullets">
+        <li data-i18n="pkg.seated.b1">Three shared courses, seasonal menu</li>
+        <li data-i18n="pkg.seated.b2">Up to 60 guests, Main Room (sample)</li>
+        <li data-i18n="pkg.seated.b3">The essentials, generously served</li>
+      </ul>
+      <span class="pkg-more" data-i18n="pkg.more">Details -&gt;</span>
+    </article>
+
+    <!-- Tier 3: Tasting - MOST POPULAR (center) -->
+    <article class="pkg-card pkg-popular" data-pkg="tasting" tabindex="0" role="button" aria-haspopup="dialog">
+      <span class="pkg-ribbon" data-i18n="pkg.ribbon">MOST POPULAR</span>
+      <div class="pkg-icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="24" cy="24" r="18"/>
+          <circle cx="24" cy="24" r="11"/>
+          <circle cx="24" cy="24" r="2.5"/>
+          <line x1="24" y1="6" x2="24" y2="10"/>
+          <line x1="24" y1="38" x2="24" y2="42"/>
+          <line x1="6" y1="24" x2="10" y2="24"/>
+          <line x1="38" y1="24" x2="42" y2="24"/>
+        </svg>
+      </div>
+      <h3 class="pkg-name" data-i18n="pkg.tasting.name">Tasting</h3>
+      <div class="pkg-price" data-i18n="pkg.tasting.price">Four courses</div>
+      <ul class="pkg-bullets">
+        <li data-i18n="pkg.tasting.b1">Four-course signature journey</li>
+        <li data-i18n="pkg.tasting.b2">Up to 40 guests, Main Room (sample)</li>
+        <li data-i18n="pkg.tasting.b3">Chef selection, seasonal ingredients</li>
+      </ul>
+      <span class="pkg-more" data-i18n="pkg.more">Details -&gt;</span>
+    </article>
+
+    <!-- Tier 4: Private Room (anchor) -->
+    <article class="pkg-card pkg-anchor" data-pkg="private-room" tabindex="0" role="button" aria-haspopup="dialog">
+      <div class="pkg-icon">
+        <svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <rect x="8" y="14" width="32" height="24" rx="1.5"/>
+          <path d="M8 14 L24 4 L40 14"/>
+          <line x1="20" y1="38" x2="20" y2="26"/>
+          <line x1="28" y1="38" x2="28" y2="26"/>
+        </svg>
+      </div>
+      <h3 class="pkg-name" data-i18n="pkg.private.name">Private Room</h3>
+      <div class="pkg-price" data-i18n="pkg.private.price">The Loft</div>
+      <ul class="pkg-bullets">
+        <li data-i18n="pkg.private.b1">Six courses, hosted at the table</li>
+        <li data-i18n="pkg.private.b2">12 to 16 guests, The Loft (sample)</li>
+        <li data-i18n="pkg.private.b3">A continuous three-hour experience</li>
+      </ul>
+      <span class="pkg-more" data-i18n="pkg.more">Details -&gt;</span>
+    </article>
+
+  </div>
+
+  <!-- Enhancements (per-guest add-ons, no pricing) -->
+  <div class="enhancements">
+    <h3 data-i18n="enh.title">Signature add-ons</h3>
+    <div class="enh-grid">
+      <div class="enh-item"><strong data-i18n="enh.a">Seafood platter</strong><span data-i18n="enh.add">add-on</span></div>
+      <div class="enh-item"><strong data-i18n="enh.b">Premium main</strong><span data-i18n="enh.add">add-on</span></div>
+      <div class="enh-item"><strong data-i18n="enh.c">Cheese course</strong><span data-i18n="enh.add">add-on</span></div>
+      <div class="enh-item"><strong data-i18n="enh.d">Pairing flight</strong><span data-i18n="enh.add">add-on</span></div>
+    </div>
+  </div>
+</section>
+
+<hr class="pattern-divider" aria-hidden="true">
+
+<!-- ============================================================ -->
+<!-- 4. CAPACITY TOGGLE (3 tabs) -->
+<!-- ============================================================ -->
+<section class="capacity" id="capacity" aria-labelledby="capacity-title">
+  <div class="section-title-row">
+    <h2 class="section-title" id="capacity-title" data-i18n="cap.title">Capacity</h2>
+    <span class="section-title-en" data-i18n="cap.sub">Sample numbers</span>
+  </div>
+  <div class="cap-tabs" role="tablist" aria-label="Capacity formats">
+    <button class="cap-tab cap-active" data-cap="seated" role="tab" aria-selected="true" aria-controls="cap-panel-seated" id="cap-tab-seated" data-i18n="cap.tab.seated">Seated</button>
+    <button class="cap-tab" data-cap="cocktail" role="tab" aria-selected="false" aria-controls="cap-panel-cocktail" id="cap-tab-cocktail" tabindex="-1" data-i18n="cap.tab.cocktail">Cocktail</button>
+    <button class="cap-tab" data-cap="private" role="tab" aria-selected="false" aria-controls="cap-panel-private" id="cap-tab-private" tabindex="-1" data-i18n="cap.tab.private">Private Room</button>
+  </div>
+  <div class="cap-panels">
+    <div class="cap-panel cap-active" data-panel="seated" role="tabpanel" id="cap-panel-seated" aria-labelledby="cap-tab-seated">
+      <div class="cap-room">
+        <div class="cap-num">60</div>
+        <div class="cap-label" data-i18n="cap.main">The Main Room</div>
+        <div class="cap-desc" data-i18n="cap.seated.main">Seated dinner . long tables . course service (sample)</div>
+      </div>
+      <div class="cap-room">
+        <div class="cap-num">16</div>
+        <div class="cap-label" data-i18n="cap.loft">The Loft</div>
+        <div class="cap-desc" data-i18n="cap.seated.loft">Intimate . tasting . executive meetings (sample)</div>
+      </div>
+    </div>
+    <div class="cap-panel" data-panel="cocktail" role="tabpanel" id="cap-panel-cocktail" aria-labelledby="cap-tab-cocktail" hidden>
+      <div class="cap-room">
+        <div class="cap-num">80</div>
+        <div class="cap-label" data-i18n="cap.main">The Main Room</div>
+        <div class="cap-desc" data-i18n="cap.cocktail.main">Reception . canapes . bar service (sample)</div>
+      </div>
+      <div class="cap-room">
+        <div class="cap-num">22</div>
+        <div class="cap-label" data-i18n="cap.loft">The Loft</div>
+        <div class="cap-desc" data-i18n="cap.cocktail.loft">Welcome drinks . intimate mingling (sample)</div>
+      </div>
+    </div>
+    <div class="cap-panel" data-panel="private" role="tabpanel" id="cap-panel-private" aria-labelledby="cap-tab-private" hidden>
+      <div class="cap-room">
+        <div class="cap-num">12</div>
+        <div class="cap-label" data-i18n="cap.loft">The Loft</div>
+        <div class="cap-desc" data-i18n="cap.private.loft">Host at the table . pairing . three-hour experience (sample)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="pattern-divider" aria-hidden="true">
+
+<!-- ============================================================ -->
+<!-- 5. INQUIRY FORM (URL-param pre-fillable) -->
+<!-- ============================================================ -->
+<section class="inquire" id="inquire" aria-labelledby="inquire-title">
+  <div class="inq-wrap">
+    <div class="inq-header">
+      <div class="section-title-row">
+        <h2 class="section-title" id="inquire-title" data-i18n="inq.title">Event inquiry</h2>
+        <span class="section-title-en" data-i18n="inq.sub">Tell us about your evening</span>
+      </div>
+      <p class="inq-sla" data-i18n="inq.sla">We reply the same business day (sample SLA).</p>
+    </div>
+
+    <div class="avail-dates" role="group" aria-label="Sample available dates">
+      <div class="ad-head">
+        <span class="ad-kicker" data-i18n="ad.kicker">Quick pick (sample)</span>
+        <span class="ad-sub" data-i18n="ad.sub">Tap a date to pre-fill the form</span>
+      </div>
+      <div class="ad-strip">
+        <button type="button" class="date-chip" data-date="2026-09-19" data-room="Main Room . 24-50" aria-pressed="false"
+                aria-label="Saturday September 19, Main Room, 24 to 50 guests (sample)">
+          <span class="dc-dow">Sat</span>
+          <span class="dc-num">19</span>
+          <span class="dc-mon">Sep</span>
+          <span class="dc-room">Main . 24-50</span>
+        </button>
+        <button type="button" class="date-chip" data-date="2026-09-26" data-room="Loft . 12" aria-pressed="false"
+                aria-label="Saturday September 26, The Loft, 12 guests (sample)">
+          <span class="dc-dow">Sat</span>
+          <span class="dc-num">26</span>
+          <span class="dc-mon">Sep</span>
+          <span class="dc-room">Loft . 12</span>
+        </button>
+        <button type="button" class="date-chip" data-date="2026-10-03" data-room="Main Room . 30-80" aria-pressed="false"
+                aria-label="Saturday October 3, Main Room, 30 to 80 guests (sample)">
+          <span class="dc-dow">Sat</span>
+          <span class="dc-num">3</span>
+          <span class="dc-mon">Oct</span>
+          <span class="dc-room">Main . 30-80</span>
+        </button>
+        <button type="button" class="date-chip" data-date="2026-10-09" data-room="Main Room . 30-50" aria-pressed="false"
+                aria-label="Friday October 9, Main Room, 30 to 50 guests (sample)">
+          <span class="dc-dow">Fri</span>
+          <span class="dc-num">9</span>
+          <span class="dc-mon">Oct</span>
+          <span class="dc-room">Main . 30-50</span>
+        </button>
+        <button type="button" class="date-chip" data-date="2026-10-16" data-room="Loft . 12-22" aria-pressed="false"
+                aria-label="Friday October 16, The Loft, 12 to 22 guests (sample)">
+          <span class="dc-dow">Fri</span>
+          <span class="dc-num">16</span>
+          <span class="dc-mon">Oct</span>
+          <span class="dc-room">Loft . 12-22</span>
+        </button>
+      </div>
+      <p class="ad-note" data-i18n="ad.note">None of these fit? Add your date in the form below.</p>
+    </div>
+
+    <!-- Formspree: replace YOUR_FORM_ID with your real endpoint id (see README). -->
+    <form action="https://formspree.io/f/YOUR_FORM_ID" method="POST" class="inq-form" id="inquireForm">
+      <!-- Sets the email subject line in Formspree -->
+      <input type="hidden" name="_subject" value="New event inquiry - Northstar Demo Bistro">
+      <!-- Honeypot anti-spam field, must remain empty -->
+      <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <!-- UTM passthrough (filled by app.js if present in URL) -->
+      <input type="hidden" name="utm_source" id="utm_source" value="">
+      <input type="hidden" name="utm_medium" id="utm_medium" value="">
+      <input type="hidden" name="utm_campaign" id="utm_campaign" value="">
+
+      <div class="field-row">
+        <label class="field">
+          <span data-i18n="form.name">Name</span>
+          <input type="text" name="name" required autocomplete="name">
+        </label>
+        <label class="field">
+          <span data-i18n="form.email">Email</span>
+          <input type="email" name="email" required autocomplete="email">
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span data-i18n="form.phone">Phone</span>
+          <input type="tel" name="phone" required autocomplete="tel" placeholder="555-0100">
+        </label>
+        <label class="field">
+          <span data-i18n="form.date">Event date</span>
+          <input type="text" name="date" id="datePicker" required placeholder="Pick a date">
+        </label>
+      </div>
+
+      <div class="field-row">
+        <label class="field">
+          <span data-i18n="form.guests">Guests</span> <output id="guestOutput">30</output>
+          <input type="range" name="guests" id="guestSlider" min="6" max="80" value="30" step="1" aria-label="Number of guests">
+          <div class="slider-ticks" aria-hidden="true"><span>6</span><span>30</span><span>80</span></div>
+        </label>
+        <label class="field">
+          <span data-i18n="form.occasion">Occasion</span>
+          <select name="occasion">
+            <option value="" data-i18n="form.occasion.choose">Choose...</option>
+            <option value="birthday" data-i18n="form.occasion.birthday">Birthday</option>
+            <option value="wedding" data-i18n="form.occasion.wedding">Wedding / Rehearsal</option>
+            <option value="engagement" data-i18n="form.occasion.engagement">Engagement</option>
+            <option value="corporate" data-i18n="form.occasion.corporate">Corporate dinner</option>
+            <option value="graduation" data-i18n="form.occasion.graduation">Graduation</option>
+            <option value="retirement" data-i18n="form.occasion.retirement">Retirement</option>
+            <option value="celebration" data-i18n="form.occasion.celebration">Life milestone</option>
+            <option value="other" data-i18n="form.occasion.other">Other</option>
+          </select>
+        </label>
+      </div>
+
+      <label class="field field-full">
+        <span data-i18n="form.package">Package preference (optional)</span>
+        <select name="package" id="packageSelect">
+          <option value="" data-i18n="form.package.discuss">Let us discuss</option>
+          <option value="reception" data-i18n="form.package.reception">Reception . cocktail style</option>
+          <option value="seated" data-i18n="form.package.seated">Seated Dinner . three courses</option>
+          <option value="tasting" data-i18n="form.package.tasting">Tasting . four courses</option>
+          <option value="private-room" data-i18n="form.package.private">Private Room . six courses</option>
+        </select>
+      </label>
+
+      <label class="field field-full">
+        <span data-i18n="form.message">Message (optional)</span>
+        <textarea name="message" rows="3" data-i18n-ph="form.message.ph" placeholder="Dietary needs, allergies, the mood you are after, etc."></textarea>
+      </label>
+
+      <button type="submit" class="inq-submit" data-i18n="form.submit">Send my inquiry -&gt;</button>
+      <p class="inq-privacy" data-i18n="form.privacy">Your details stay private. A human replies, not a bot.</p>
+    </form>
+
+    <!-- Success / Error states (toggled by app.js after submit) -->
+    <div class="inq-success" id="inqSuccess" hidden role="status" aria-live="polite">
+      <h3 data-i18n="form.success.h">Inquiry sent</h3>
+      <p data-i18n="form.success.p">We reply the same business day.</p>
+    </div>
+    <div class="inq-error" id="inqError" hidden role="alert">
+      <h3 data-i18n="form.error.h">Something went wrong</h3>
+      <p data-i18n="form.error.p">The form could not send. Email us at <a href="mailto:events@northstar-demo.example">events@northstar-demo.example</a>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================================================ -->
+<!-- 6. FOOTER -->
+<!-- ============================================================ -->
+<footer class="footer" id="contact">
+  <div class="foot-col">
+    <h3>Northstar Demo Bistro</h3>
+    <p data-i18n="foot.tag">Private dining . group bookings . Demo City</p>
+    <p class="foot-demo-note" data-i18n="foot.demo">Demo built with the WwithAI venue page builder.</p>
+  </div>
+  <div class="foot-col">
+    <h3 data-i18n="foot.contact">Direct contact</h3>
+    <p><a href="tel:+15550100">555-0100</a></p>
+    <p><a href="mailto:events@northstar-demo.example">events@northstar-demo.example</a></p>
+  </div>
+  <div class="foot-col">
+    <h3 data-i18n="foot.location">Location</h3>
+    <p>100 Demo Street</p>
+    <p>Demo City</p>
+    <p data-i18n="foot.transit">Transit and street parking nearby (sample)</p>
+  </div>
+</footer>
+
+<!-- ============================================================ -->
+<!-- PACKAGE MODAL (populated by JS) -->
+<!-- ============================================================ -->
+<div class="pkg-modal" id="pkgModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="pkgModalTitle">
+  <div class="pkg-modal-backdrop" data-close></div>
+  <div class="pkg-modal-body" role="document">
+    <button class="pkg-modal-close" data-close aria-label="Close">x</button>
+    <div class="pkg-modal-content" id="pkgModalContent"></div>
+    <button class="pkg-modal-select" id="pkgModalSelect" data-i18n="modal.select">Choose this package -&gt;</button>
+  </div>
+</div>
+
+<!-- Vendor JS (deferred) -->
+<script defer src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/glightbox/dist/js/glightbox.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+<script defer src="app.js"></script>
+
+</body>
+</html>

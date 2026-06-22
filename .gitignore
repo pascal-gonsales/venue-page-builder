@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# Build / cache artifacts
+dist/
+build/
+.cache/
+.parcel-cache/
+
+# Environment / secrets (never commit)
+.env
+.env.*
+!.env.example
+credentials.env
+
+# Editor / OS noise
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# Vercel
+.vercel/

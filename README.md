@@ -2,6 +2,8 @@
 
 **A reusable group-bookings and event-conversion landing page for restaurant and venue operators.** One static page that turns "do you do private events?" into a structured inquiry, with packages, capacity, a gallery, and a smart inquiry form. Ships as plain HTML, CSS, and JavaScript. Deploys anywhere static. Zero build step.
 
+**Live demo:** https://venue-page-builder.vercel.app
+
 This repository is a clean-room demo built around a fictional venue, **Northstar Demo Bistro** in Demo City. Every name, number, photo, and contact is synthetic. Built from real venue landing-page work (clients not named).
 
 Maker: **WwithAI**.

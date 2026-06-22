@@ -1,0 +1,16 @@
+/* ============================================================
+   Colorway: Burgundy + Cream
+   Loads via ?theme=burgundy. Overrides the default :root palette
+   in styles.css. Same variable names, so no markup changes needed.
+   ============================================================ */
+
+:root {
+  --brand-deep: #1A1012;   /* deepest background / overlay */
+  --brand: #3A1820;        /* primary surface */
+  --brand-light: #5A2A34;  /* lighter surface */
+  --accent: #D9B98C;       /* accent / CTA (warm cream) */
+  --accent-bright: #EFD7B3;
+  --cream: #F6EFE6;        /* text on dark */
+  --cream-dim: #CDBDB0;
+  --ink: #1A1012;          /* text on accent */
+}

@@ -50,16 +50,20 @@
 </noscript>
 
 <!-- Optional theme override for sales/dev preview: ?theme=charcoal | navy | burgundy.
-     Loaded after styles.css so the theme :root vars win the cascade. Theme files are optional. -->
+     Loaded after styles.css so the theme :root vars win the cascade.
+     Only the three known themes resolve; any other value (or none) keeps the default palette. -->
 <script>
 (function applyTheme() {
   var THEMES = { charcoal: 'colorways/charcoal.css',
                  navy: 'colorways/navy.css',
                  burgundy: 'colorways/burgundy.css' };
   var t = new URLSearchParams(location.search).get('theme');
-  if (t && THEMES[t]) {
-    document.write('<link rel="stylesheet" href="' + THEMES[t] + '">');
-  }
+  // No theme param, or an unknown name: do nothing, keep the default :root palette.
+  if (!t || !Object.prototype.hasOwnProperty.call(THEMES, t)) return;
+  var link = document.createElement('link');
+  link.rel = 'stylesheet';
+  link.href = THEMES[t];
+  document.head.appendChild(link);
 })();
 </script>
 
@@ -127,9 +131,14 @@
 </div>
 
 <!-- ============================================================ -->
+<!-- PRIMARY CONTENT LANDMARK -->
+<!-- ============================================================ -->
+<main id="main">
+
+<!-- ============================================================ -->
 <!-- 1. HERO -->
 <!-- ============================================================ -->
-<header class="hero" id="hero">
+<section class="hero" id="hero" aria-label="Northstar Demo Bistro">
   <picture class="hero-bg hero-bg-pic">
     <!-- Demo placeholder image (picsum). Swap for a real hero in production. -->
     <img src="https://picsum.photos/seed/northstar-hero/1600/900"
@@ -138,7 +147,7 @@
          loading="eager" fetchpriority="high" decoding="async">
   </picture>
   <div class="hero-overlay"></div>
-  <main class="hero-content" id="main">
+  <div class="hero-content">
     <div class="hero-logo">NORTHSTAR DEMO BISTRO</div>
     <h1 class="hero-tagline" id="heroTagline">
       <span class="char-line" data-i18n="hero.line1">The table set for many.</span>
@@ -156,9 +165,9 @@
         <span class="live-avail-line" data-i18n="hero.avail"><strong>Several dates open</strong> this season (sample)</span>
       </span>
     </div>
-  </main>
+  </div>
   <div class="hero-scroll-hint" aria-hidden="true">SCROLL</div>
-</header>
+</section>
 
 <!-- ============================================================ -->
 <!-- 2. GALLERY (Swiper carousel + GLightbox lightbox) -->
@@ -511,6 +520,8 @@
     </div>
   </div>
 </section>
+
+</main>
 
 <!-- ============================================================ -->
 <!-- 6. FOOTER -->

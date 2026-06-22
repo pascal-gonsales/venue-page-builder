@@ -570,6 +570,51 @@ const modalSelectBtn = document.getElementById('pkgModalSelect');
 let currentPkg = null;
 let lastFocused = null;
 
+// Selector for the focusable elements inside the dialog (the trap cycles through these).
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'textarea:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(',');
+
+function getFocusable() {
+  // Only visible, focusable elements inside the dialog body.
+  return Array.from(modal.querySelectorAll(FOCUSABLE_SELECTOR))
+    .filter(el => el.offsetParent !== null || el === document.activeElement);
+}
+
+// Real focus trap: Tab / Shift+Tab cycle only within the dialog; Escape closes.
+function trapKeydown(e) {
+  if (e.key === 'Escape') {
+    e.preventDefault();
+    closeModal();
+    return;
+  }
+  if (e.key !== 'Tab') return;
+  const focusable = getFocusable();
+  if (!focusable.length) {
+    e.preventDefault();
+    return;
+  }
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  const active = document.activeElement;
+  if (e.shiftKey) {
+    if (active === first || !modal.contains(active)) {
+      e.preventDefault();
+      last.focus();
+    }
+  } else {
+    if (active === last || !modal.contains(active)) {
+      e.preventDefault();
+      first.focus();
+    }
+  }
+}
+
 function openModal(pkgKey) {
   const lang = document.body.getAttribute('data-lang') || 'en';
   const set = PACKAGE_DETAILS[lang] || PACKAGE_DETAILS.en;
@@ -590,6 +635,7 @@ function openModal(pkgKey) {
   modal.classList.add('show');
   modal.setAttribute('aria-hidden', 'false');
   document.body.style.overflow = 'hidden';
+  modal.addEventListener('keydown', trapKeydown);
   modal.querySelector('.pkg-modal-close').focus();
 }
 
@@ -597,6 +643,7 @@ function closeModal() {
   modal.classList.remove('show');
   modal.setAttribute('aria-hidden', 'true');
   document.body.style.overflow = '';
+  modal.removeEventListener('keydown', trapKeydown);
   if (lastFocused && lastFocused.focus) lastFocused.focus();
 }
 
@@ -609,7 +656,6 @@ document.querySelectorAll('.pkg-card').forEach(card => {
 });
 // Close handlers
 modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeModal));
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('show')) closeModal(); });
 
 // Modal "select this package" -> set the form select + scroll to form + close
 modalSelectBtn.addEventListener('click', () => {

@@ -88,7 +88,17 @@ All colors are CSS variables in the `:root` block. Swap these to rebrand:
 
 `--accent` drives every call to action and highlight. `--cream` and `--brand-deep` are tuned for contrast and usually stay put.
 
-Optional alternate color files can live in `colorways/` and load via `?theme=charcoal|navy|burgundy` (a small loader in `<head>` handles it). The files are optional; if absent, the default `:root` palette applies.
+### Color themes (`colorways/`)
+
+Three ready-made palettes ship in `colorways/`. A small loader in `<head>` reads a `?theme=` query parameter and, only if it matches a known name, appends that stylesheet after `styles.css` so its `:root` variables win the cascade.
+
+| Query | File | Palette |
+|---|---|---|
+| `?theme=charcoal` | `colorways/charcoal.css` | Charcoal + rust |
+| `?theme=navy` | `colorways/navy.css` | Navy + gold (matches the shipped default) |
+| `?theme=burgundy` | `colorways/burgundy.css` | Burgundy + cream |
+
+If `?theme=` is absent or not one of these three names, the loader does nothing and the default `:root` palette in `styles.css` applies (no broken stylesheet link). Each colorway overrides the same variable names listed above, so adding your own theme is a matter of dropping a new `colorways/<name>.css` and registering it in the loader's `THEMES` map.
 
 ### Fonts
 

@@ -1,0 +1,16 @@
+/* ============================================================
+   Colorway: Charcoal + Rust
+   Loads via ?theme=charcoal. Overrides the default :root palette
+   in styles.css. Same variable names, so no markup changes needed.
+   ============================================================ */
+
+:root {
+  --brand-deep: #15161A;   /* deepest background / overlay */
+  --brand: #232529;        /* primary surface */
+  --brand-light: #3A3D44;  /* lighter surface */
+  --accent: #C4622D;       /* accent / CTA (rust) */
+  --accent-bright: #E2814B;
+  --cream: #F2EFEA;        /* text on dark */
+  --cream-dim: #B8B3AB;
+  --ink: #15161A;          /* text on accent */
+}

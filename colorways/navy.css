@@ -1,0 +1,18 @@
+/* ============================================================
+   Colorway: Navy + Gold
+   Loads via ?theme=navy. Overrides the default :root palette
+   in styles.css. Same variable names, so no markup changes needed.
+   (This mirrors the shipped default; kept explicit so the loader
+   always has a navy target.)
+   ============================================================ */
+
+:root {
+  --brand-deep: #11161F;   /* deepest background / overlay */
+  --brand: #1C2740;        /* primary surface */
+  --brand-light: #2F3F63;  /* lighter surface */
+  --accent: #C9A961;       /* accent / CTA (gold) */
+  --accent-bright: #E8C97E;
+  --cream: #F5F1E8;        /* text on dark */
+  --cream-dim: #C5C0B2;
+  --ink: #11161F;          /* text on accent */
+}

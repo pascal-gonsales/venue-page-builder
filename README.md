@@ -6,8 +6,6 @@
 
 This repository is a clean-room demo built around a fictional venue, **Northstar Demo Bistro** in Demo City. Every name, number, photo, and contact is synthetic. Built from real venue landing-page work (clients not named).
 
-Maker: **WwithAI**.
-
 ---
 
 ## What it is
